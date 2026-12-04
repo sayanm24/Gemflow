@@ -1,0 +1,2 @@
+description = "GEMFLOW: hand off this session to a fresh one"
+prompt = "Use the gemflow-handoff skill now: update PROJECT_BRIEF.md if a project is involved, then give a paste-ready block for the new session plus a rough token estimate (point to /stats for exact numbers). Keep it under 8 lines."

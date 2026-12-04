@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "*", "hooks": [ { "name": "gemflow-session-start", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" session-start", "timeout": 5000, "description": "Load PROJECT_BRIEF.md, warn on cut briefs and big resumed sessions" } ] }
+    ],
+    "BeforeAgent": [
+      { "matcher": "*", "hooks": [ { "name": "gemflow-prompt", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" prompt", "timeout": 5000, "description": "Count messages, check context size, strict-mode block" } ] }
+    ],
+    "BeforeTool": [
+      { "matcher": "read_file", "hooks": [ { "name": "gemflow-pre-read", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" pre-read", "timeout": 5000, "description": "Block re-reading an unchanged file" } ] },
+      { "matcher": "run_shell_command", "hooks": [ { "name": "gemflow-pre-shell", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" pre-shell", "timeout": 5000, "description": "Block re-reading an unchanged file through cat/sed/head" } ] }
+    ],
+    "AfterTool": [
+      { "matcher": "read_file|read_many_files|run_shell_command", "hooks": [ { "name": "gemflow-post-tool", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" post-tool", "timeout": 5000, "description": "Flag big outputs, nudge subagents after 3 reads" } ] }
+    ],
+    "PreCompress": [
+      { "matcher": "*", "hooks": [ { "name": "gemflow-reset", "type": "command", "command": "node \"${extensionPath}/hooks/gemflow-hook.js\" reset", "timeout": 5000, "description": "Forget read tracking before compression" } ] }
+    ]
+  }
+}

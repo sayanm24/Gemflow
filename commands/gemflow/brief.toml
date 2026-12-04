@@ -1,0 +1,2 @@
+description = "GEMFLOW: create or update PROJECT_BRIEF.md"
+prompt = "Use the gemflow-brief skill now to create or update PROJECT_BRIEF.md in the project root (about 60 lines max). Reply in one line with what changed."

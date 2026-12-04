@@ -1,0 +1,6 @@
+{
+  "name": "gemflow",
+  "version": "1.0.0",
+  "description": "GEMFLOW: same quality, less time and fewer tokens in Gemini CLI. No-waste rules, adaptive depth, project brief, automatic handoff, and hooks that enforce them.",
+  "contextFileName": "GEMINI.md"
+}
