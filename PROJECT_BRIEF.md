@@ -9,21 +9,26 @@ Gemini CLI extension port of LEANFLOW v4.3.2 (github.com/sayanm24/Leanflow): no-
 
 ## Key files
 - `gemini-extension.json` — manifest (contextFileName GEMINI.md)
-- `hooks/hooks.json` — SessionStart, BeforeAgent, BeforeTool (read_file, run_shell_command), AfterTool, PreCompress
-- `hooks/gemflow-hook.js` — modes session-start | prompt | pre-read | pre-shell | post-tool | reset; env GEMFLOW_MSG_LIMIT, _CTX_SOFT, _CTX_HARD, _STRICT, _OUT_MAX
-- `GEMINI.md`, `skills/`, `commands/gemflow/`
+- `hooks/hooks.json` — SessionStart, BeforeAgent, BeforeTool (read_file, run_shell_command), AfterTool (read/shell/web_fetch/mcp_), PreCompress
+- `hooks/gemflow-hook.js` — modes session-start | prompt | pre-read | pre-shell | post-tool | reset; stats/doctor answered in BeforeAgent via `[gemflow:stats]` / `[gemflow:doctor]` tags
+- `agents/` gf-scout, gf-runner, gf-worker (model gemini-3-flash-preview)
+- `scripts/setup.js` (compressionThreshold 0.12), `scripts/bench.js` (off vs on), `scripts/validate.js`
+- `GEMINI.md`, `skills/`, `commands/gemflow/` (brief, handoff, stats, doctor)
 
 ## Status
-- [x] v1.0.0 port of LEANFLOW v4.3.2 (no Phase 1 features)
-- [ ] Test in a real Gemini CLI session (hooks fire, transcript token parsing, deny messages)
-- [ ] Measure Gemini sessions (port scripts/measure.js to Gemini transcripts)
+- [x] v1.0.0: port + 9/10 plan (offload, size control, checkpoint, resume guard, setup, subagents, stats, doctor, bench); 37 tests
+- [ ] Real Gemini CLI session test (`/gemflow:doctor` all OK)
+- [ ] Controlled benchmark (3–5 tasks, off vs on) → README table
+- [ ] Gemini extensions gallery listing, demo GIF
 
 ## Next steps
-1. Real-session test; confirm transcript `tokens.input` format and read_file param name
-2. Gemini measurement script
-3. Follow LEANFLOW roadmap (auto chat-size control, output-to-file) once built there
+1. Install, run setup.js, `/gemflow:doctor`; confirm transcript `tokens.input`, AfterTool deny replaces output, subagent model id works
+2. Run the benchmark, publish the table
+3. Port offload/size control/stats/bench back to LEANFLOW
 
 ## Gotchas
-- Context size comes from the transcript's latest `"tokens": {"input": N}`; if Gemini changes that format, size checks go silent (never break)
-- Gemini compress command is `/compress`, not `/compact`
+- Context size comes from the transcript's latest `"tokens": {"input": N}`; if that format changes, size checks go silent (doctor shows it)
+- AfterTool `decision: deny` + `reason` replaces the tool result (used for offload)
+- Subagent model `gemini-3-flash-preview` may need updating when Google renames models
+- Gemini compress command is `/compress`
 - Commits authored as Sayan, no Claude co-author trailer

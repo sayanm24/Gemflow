@@ -1,0 +1,2 @@
+description = "GEMFLOW: check that hooks, transcript reading, brief and compression setting work"
+prompt = "[gemflow:doctor] Show the GEMFLOW doctor results from the context as a checklist and explain each FIX line in one sentence. Do not call any tools."

@@ -1,0 +1,2 @@
+description = "GEMFLOW: tokens saved this session and in total"
+prompt = "[gemflow:stats] Show the GEMFLOW stats from the context as a short table, then one tip to save more. Do not call any tools."

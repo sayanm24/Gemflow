@@ -27,4 +27,9 @@ for (const c of fs.readdirSync(path.join(root, 'commands/gemflow'))) {
   const t = fs.readFileSync(path.join(root, 'commands/gemflow', c), 'utf8');
   check(/^description\s*=/m.test(t) && /^prompt\s*=/m.test(t), `commands/gemflow/${c} has description + prompt`);
 }
+for (const a of fs.readdirSync(path.join(root, 'agents'))) {
+  const t = fs.readFileSync(path.join(root, 'agents', a), 'utf8').replace(/\r\n/g, '\n');
+  check(/^---\n[\s\S]*?name:\s*\S+[\s\S]*?description:\s*\S+[\s\S]*?\n---/.test(t), `agents/${a} has name + description`);
+}
+for (const s of ['setup.js', 'bench.js']) check(fs.existsSync(path.join(root, 'scripts', s)), `scripts/${s} exists`);
 process.exit(ok ? 0 : 1);

@@ -16,11 +16,13 @@ Same quality, less time, fewer tokens. GEMFLOW means "no waste", not "less think
 
 ## 1b. Keep the chat small (biggest saving)
 Every message re-sends the whole chat, so anything read into it is paid for again on every later message.
-- Exploration goes to a subagent: finding where something is, reading 3+ files, broad searches, reviewing a folder. Ask it for a short answer (file paths, line ranges, a few-line summary), not file contents.
+- Exploration goes to the gf-scout subagent (cheap Flash model): finding where something is, reading 3+ files, broad searches, reviewing a folder. Ask it for a short answer (file paths, line ranges, a few-line summary), not file contents.
+- Tests, builds and installs go to gf-runner; a clear, self-contained change across several files can go to gf-worker.
 - Read directly only when you already know the exact file and lines, or it's one small file.
 - After a subagent answers, read just the lines you will edit.
 - Trim command output: `| tail -40`, `grep`, `--quiet`, or write big output to a file and show a summary. Never print whole logs or data dumps into the chat.
-- GEMFLOW hooks flag outputs over ~5k characters and a 3rd file read in one turn; treat those as instructions, not hints.
+- GEMFLOW saves shell, web and MCP output over ~5k characters to `.gemflow/out/` and puts a summary in the chat. Search that file (grep, tail, sed -n) instead of printing it.
+- At ~120k tokens GEMFLOW asks for a brief checkpoint: do it right away. At ~200k it blocks until /compress.
 - When GEMFLOW reports a large context, finish the current task, update the brief, and tell the user to run /compress (or /clear and paste the summary).
 
 ## 2. Research: plan, then search
