@@ -14,9 +14,13 @@ Gemini CLI extension port of LEANFLOW v4.3.2 (github.com/sayanm24/Leanflow): no-
 - `agents/` gf-scout, gf-runner, gf-worker (model gemini-3-flash-preview)
 - `scripts/setup.js` (compressionThreshold 0.12), `scripts/bench.js` (off vs on), `scripts/validate.js`
 - `GEMINI.md`, `skills/`, `commands/gemflow/` (brief, handoff, stats, doctor)
+- `gemini-app/SKILL.md` — instructions-only skill for the Gemini app
+- `web/` — GEMFLOW Web, Chrome MV3 extension for gemini.google.com (core.js pure logic, content.js page + `SEL` selectors, popup); `npm test --prefix web` (17 tests, jsdom)
 
 ## Status
 - [x] v1.0.0: port + 9/10 plan (offload, size control, checkpoint, resume guard, setup, subagents, stats, doctor, bench); 37 tests
+- [x] Gemini app skill + GEMFLOW Web 1.0.0 (meter, auto /gemflow, checkpoint, send block, handoff, briefs, stats)
+- [ ] Real gemini.google.com test of GEMFLOW Web (selectors, handoff flow)
 - [ ] Real Gemini CLI session test (`/gemflow:doctor` all OK)
 - [ ] Controlled benchmark (3–5 tasks, off vs on) → README table
 - [ ] Gemini extensions gallery listing, demo GIF

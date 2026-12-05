@@ -11,7 +11,9 @@ node ~/.gemini/extensions/gemflow/scripts/setup.js   # once: compress at ~120k i
 Restart Gemini CLI, then run `/gemflow:doctor` to check everything works. Needs Node.js 18+ and a Gemini CLI version with hooks and subagents.
 
 ## Gemini app (web and mobile)
-No terminal? Use the instruction-only version as a Gemini app skill: download [`gemini-app/SKILL.md`](gemini-app/SKILL.md), then in gemini.google.com open **Skills → upload a skill** and add it. It gives short replies, a project brief and automatic handoff blocks, but nothing is enforced (no hooks in the app).
+**Website, automatic:** the [GEMFLOW Web](web/) Chrome/Edge extension adds a size meter, auto `/gemflow`, brief checkpoint, send block and one-click handoff to gemini.google.com.
+
+**Phone and web, instructions only:** use the Gemini app skill: download [`gemini-app/SKILL.md`](gemini-app/SKILL.md), then in gemini.google.com open **Skills → upload a skill** and add it. It gives short replies, a project brief and automatic handoff blocks, but nothing is enforced (no hooks in the app).
 
 ## Why
 Every message re-sends the whole session. In LEANFLOW's own Claude Code logs, about 98% of tokens were the chat being re-read, and fresh small sessions used ~72% fewer tokens per message (early, single-user data). So the main job is keeping sessions small — and people ignore "please compact" messages, so GEMFLOW enforces it.

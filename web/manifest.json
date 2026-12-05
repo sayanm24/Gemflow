@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "GEMFLOW Web",
+  "version": "1.0.0",
+  "description": "Keeps Gemini chats small and cheap: size meter, auto /gemflow skill, brief checkpoint, send block, one-click handoff to a fresh chat.",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "content_scripts": [
+    { "matches": ["https://gemini.google.com/*"], "js": ["core.js", "content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "GEMFLOW Web" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

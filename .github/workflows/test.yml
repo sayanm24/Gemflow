@@ -13,3 +13,4 @@ jobs:
           node-version: 20
       - run: node scripts/validate.js
       - run: node --test test/hook.test.js
+      - run: npm ci --prefix web && npm test --prefix web

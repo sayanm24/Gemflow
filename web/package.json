@@ -1,0 +1,8 @@
+{
+  "name": "gemflow-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GEMFLOW Web: Chrome extension for gemini.google.com",
+  "scripts": { "test": "node --test --test-force-exit test/*.test.js" },
+  "devDependencies": { "jsdom": "^25.0.0" }
+}
